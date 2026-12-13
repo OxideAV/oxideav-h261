@@ -339,7 +339,7 @@ pub struct SubImagePlanes {
 /// into a single full-resolution still-image plane of dimensions
 /// `still_w × still_h` (with `still_w` and `still_h` both even).
 ///
-/// `subs[i]` corresponds to [`SubImageIndex::from_u8(i)`] and must have
+/// `subs[i]` corresponds to [`SubImageIndex::from_u8(i)`](crate::annex_d::SubImageIndex::from_u8) and must have
 /// length `(still_w / 2) * (still_h / 2)`. The reverse interleave
 /// places sample `subs[idx][y * sub_w + x]` at still-image position
 /// `(2x + dx, 2y + dy)` where `(dx, dy) = subimage_origin(idx)`.
@@ -389,7 +389,7 @@ pub fn reassemble_plane(subs: &[Vec<u8>; 4], still_w: u32, still_h: u32) -> Vec<
 /// triple `(y, cb, cr)` of [`still_image_dimensions`] for luma and
 /// [`still_image_chroma_dimensions`] for chroma.
 ///
-/// `subs[i]` corresponds to [`SubImageIndex::from_u8(i)`].
+/// `subs[i]` corresponds to [`SubImageIndex::from_u8(i)`](crate::annex_d::SubImageIndex::from_u8).
 pub fn reassemble_still_image(
     fmt: SourceFormat,
     subs: &[SubImagePlanes; 4],

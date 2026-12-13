@@ -500,7 +500,7 @@ impl H261Encoder {
 
     /// Restrict the picture rate per §3.1 ("at least 0, 1, 2 or 3
     /// non-transmitted pictures between transmitted ones"). Each subsequent
-    /// [`encode_frame`] then advances the `TR` field by
+    /// `encode_frame` then advances the `TR` field by
     /// `rate.tr_increment()` (§4.2.1.2), so a caller that has already dropped
     /// the non-transmitted source pictures still emits a conformant temporal
     /// reference. The default is [`crate::temporal::PictureRate::FULL`] (the
@@ -518,14 +518,14 @@ impl H261Encoder {
         self.picture_rate
     }
 
-    /// The `TR` field that the *next* [`encode_frame`] call will stamp into its
+    /// The `TR` field that the *next* `encode_frame` call will stamp into its
     /// picture header (§4.2.1.2). Exposed for callers driving presentation
     /// timing or asserting the temporal-reference schedule.
     pub fn next_temporal_reference(&self) -> u8 {
         self.next_tr
     }
 
-    /// Latch a §4.3.2 fast-update request. The next [`encode_frame`] call codes
+    /// Latch a §4.3.2 fast-update request. The next `encode_frame` call codes
     /// an INTRA picture "with coding parameters such as to avoid buffer
     /// overflow" (§4.3.2) and stamps the §4.3.3 freeze-picture-release bit into
     /// its PTYPE header, so a far-end decoder frozen by a §4.3.1 request can
@@ -739,7 +739,7 @@ fn validate_inputs(
 ///   '0' off, '1' on" (§4.2.1.3).
 /// * [`Ptype::freeze_picture_release`] (bit 3) — "Freeze picture
 ///   release, '0' off, '1' on" (§4.2.1.3). Per §4.3.3 this is set in the
-///   picture header of "the first picture coded in response to [a] fast
+///   picture header of "the first picture coded in response to \[a\] fast
 ///   update request", allowing a decoder that had frozen its display
 ///   (§4.3.1) to resume normal display.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
