@@ -364,12 +364,12 @@ use oxideav_h261::annex_c::{MarkGenerator, MarkDetector, MarkLevels, MarkState};
 use oxideav_h261::picture::SourceFormat;
 
 let levels = MarkLevels::default();         // 0 / 255, mid-level 128
-let gen = MarkGenerator::new(SourceFormat::Qcif, levels);
+let generator = MarkGenerator::new(SourceFormat::Qcif, levels);
 let det = MarkDetector::new(levels);
 
 let (w, h) = SourceFormat::Qcif.dimensions();
 let mut y = vec![64u8; (w * h) as usize];
-gen.stamp(/* input frame */ 100, &mut y, w as usize); // frame 100 ⇒ High
+generator.stamp(/* input frame */ 100, &mut y, w as usize); // frame 100 ⇒ High
 assert_eq!(det.sample(&y, w as usize), MarkState::High);
 ```
 
@@ -685,7 +685,7 @@ use oxideav_h261::picture::SourceFormat;
 use oxideav_h261::sdp::{format_rtpmap, format_fmtp, parse_rtpmap, parse_fmtp, H261FmtpParams};
 
 // Build the two attribute lines for payload type 31 (the §6.2.1 example).
-let params = H261FmtpParams { cif: Some(2), qcif: Some(1), d: Some(true) };
+let params = H261FmtpParams::default().with_cif(2).with_qcif(1).with_d(true);
 assert_eq!(format_rtpmap(31), "a=rtpmap:31 H261/90000");
 assert_eq!(format_fmtp(31, &params).unwrap(), "a=fmtp:31 CIF=2;QCIF=1;D=1");
 
@@ -730,10 +730,10 @@ used by new implementations."
 ```rust
 use oxideav_h261::sdp::{H261FmtpParams, negotiate_answer};
 // Peer A offers CIF=2 (≤ 14.985 fps), QCIF=1 (≤ 29.97 fps), Annex D supported.
-let offer = H261FmtpParams { cif: Some(2), qcif: Some(1), d: Some(true) };
+let offer = H261FmtpParams::default().with_cif(2).with_qcif(1).with_d(true);
 // We can decode CIF at MPI=2 (≤ 14.985 fps), QCIF at MPI=2 (≤ 14.985 fps);
 // we don't support Annex D.
-let ours = H261FmtpParams { cif: Some(2), qcif: Some(2), d: None };
+let ours = H261FmtpParams::default().with_cif(2).with_qcif(2);
 let answer = negotiate_answer(&offer, &ours).unwrap();
 // CIF survives at MPI=2 (both sides agree); QCIF tightens to MPI=2 (the
 // answer must satisfy both peers' upper rate bounds); D drops because we
