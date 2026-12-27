@@ -14,7 +14,7 @@ keywords = ["multimedia", "video", "h261", "codec", "pure-rust"]
 categories = ["multimedia::encoding", "multimedia::video"]
 
 [dependencies]
-oxideav-core = "0.1"
+oxideav-core = "0.3"
 oxideav-pixfmt = "0.1"
 
 [dev-dependencies]
